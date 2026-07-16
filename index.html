@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudoku</title>
+
+<!-- Space Grotesk for display, JetBrains Mono for the grid digits, Inter for body text -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated gradient backdrop -->
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- Confetti canvas, fills with shapes only when the puzzle is solved -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark or light mode" title="Toggle theme">
+    <span id="theme-icon">🌙</span>
+  </button>
+
+  <main class="stage">
+
+    <header class="masthead">
+      <p class="eyebrow">9 &times; 9 &middot; Constraint Satisfaction</p>
+      <h1 class="title">Su<span class="title-accent">do</span>ku</h1>
+    </header>
+
+    <!-- Status bar: timer, mistakes, and how many clues the current puzzle has -->
+    <div class="status-bar">
+      <div class="status-chip">
+        <span class="chip-label">Time</span>
+        <span class="chip-value" id="timer">00:00</span>
+      </div>
+      <div class="status-chip">
+        <span class="chip-label">Mistakes</span>
+        <span class="chip-value" id="mistakes">0</span>
+      </div>
+      <div class="status-chip">
+        <span class="chip-label">Given</span>
+        <span class="chip-value" id="givens-count">30</span>
+      </div>
+    </div>
+
+    <!-- Result banner: hidden until the puzzle is solved -->
+    <div class="result-banner" id="result-banner" role="alert">
+      <span id="result-text"></span>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+    </div>
+
+    <!-- Number pad: doubles as input and as a "how many of this digit are left" tracker -->
+    <div class="numpad" id="numpad" aria-label="Number pad">
+      <button class="num-btn" data-num="1">1</button>
+      <button class="num-btn" data-num="2">2</button>
+      <button class="num-btn" data-num="3">3</button>
+      <button class="num-btn" data-num="4">4</button>
+      <button class="num-btn" data-num="5">5</button>
+      <button class="num-btn" data-num="6">6</button>
+      <button class="num-btn" data-num="7">7</button>
+      <button class="num-btn" data-num="8">8</button>
+      <button class="num-btn" data-num="9">9</button>
+      <button class="num-btn erase-btn" id="erase-btn" data-num="0" aria-label="Erase">⌫</button>
+    </div>
+
+    <!-- Tools: notes, undo, hint, solve -->
+    <div class="toolbar">
+      <button class="tool-btn" id="notes-btn" title="Toggle pencil notes">
+        <span class="tool-icon">✎</span><span class="tool-label">Notes</span>
+      </button>
+      <button class="tool-btn" id="undo-btn" title="Undo last move">
+        <span class="tool-icon">↺</span><span class="tool-label">Undo</span>
+      </button>
+      <button class="tool-btn" id="hint-btn" title="Reveal one cell">
+        <span class="tool-icon">💡</span><span class="tool-label">Hint</span>
+      </button>
+      <button class="tool-btn" id="solve-btn" title="Auto-solve the board">
+        <span class="tool-icon">⚡</span><span class="tool-label">Solve</span>
+      </button>
+      <button class="tool-btn" id="sound-toggle" title="Toggle sound">
+        <span class="tool-icon" id="sound-icon">🔊</span>
+      </button>
+    </div>
+
+    <!-- Puzzle setup: difficulty and a fresh board -->
+    <div class="setup-bar">
+      <label for="difficulty-select" class="setup-label">Difficulty</label>
+      <select id="difficulty-select">
+        <option value="classic" selected>Classic (from the notebook)</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button id="new-game-btn" class="new-game-btn">New Puzzle</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
